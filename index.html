@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Alexander Voss — Actor</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Cormorant+Garamond:wght@300;400;500&family=Bebas+Neue&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Loader -->
+<div id="loader">
+  <div class="loader-name">PAKANATI SHIVA</div>
+  <div class="loader-bar-wrap"><div class="loader-bar" id="loaderBar"></div></div>
+  <div class="loader-pct" id="loaderPct">0%</div>
+</div>
+
+<!-- Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- ─── NAVBAR ─── -->
+<nav>
+  <div class="nav-logo">           </div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#intro-video">Showreel</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#filmography">Filmography</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ─── HERO ─── -->
+<section id="hero">
+  <div class="hero-bg">
+    <div class="film-grain"></div>
+    <div class="hero-lines">
+      <div class="hero-line"></div><div class="hero-line"></div>
+      <div class="hero-line"></div><div class="hero-line"></div>
+    </div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-tag">Actor &amp; Performer</div>
+    <h1 class="hero-name"><span>Pakanati</span><br>Shiva</h1>
+    <div class="hero-cta">
+      <a href="#gallery" class="btn-primary">View Portfolio</a>
+      <a href="#intro-video" class="btn-ghost">Watch Showreel</a>
+    </div>
+  </div>
+  <div class="hero-scroll">Scroll</div>
+</section>
+
+<!-- ─── ABOUT ─── -->
+<section id="about">
+  <div class="about-img-wrap reveal-left">
+    <div class="about-img-main">
+      <!-- Replace src with actual actor image -->
+       <img src="main.jpeg" alt="Pakanati shiva">
+    </div>
+    <div class="about-frame"></div>
+    <div class="about-stats">
+    </div>
+  </div>
+
+  <div class="about-text reveal">
+    <div class="section-label">About</div>
+    <h2 class="section-title">The Art of <em>Becoming</em></h2>
+    <div class="divider"></div>
+    <p class="about-bio">
+        Aspiring actor with a strong passion for storytelling and performance, ready to begin a journey in the film industry. Dedicated, expressive, and eager to take on diverse roles, with a commitment to continuous learning and growth. A fresh face with confidence, adaptability, and the drive to make a mark on screen.”
+    </p>
+    <p class="about-bio" style="margin-top:16px;">
+        Pakanati Shiva is an aspiring actor passionate about cinema and storytelling, ready to begin his journey in the film industry. With strong dedication, confidence, and a willingness to learn, he aims to take on versatile roles and grow as a powerful on-screen presence.”
+    </p>
+    <div class="about-details">
+      <div class="detail-item">
+        <div class="detail-label">Born</div>
+        <div class="detail-value">april 13,2004</div>
+      </div>
+      <div class="detail-item">
+        <div class="detail-label">Nationality</div>
+        <div class="detail-value">INDIAN / Hindu</div>
+      </div>
+      <div class="detail-item">
+        <div class="detail-label">Training</div>
+        <div class="detail-value">THE9,Hyderabad</div>
+      </div>
+      <div class="detail-item">
+        <div class="detail-label">Agent</div>
+        <div class="detail-value">WME Entertainment</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── INTRO VIDEO ─── -->
+<section id="intro-video">
+  <div style="text-align:center" class="reveal">
+    <div class="section-label" style="justify-content:center">Showreel</div>
+    <h2 class="section-title">Watch the <em>Reel</em></h2>
+  </div>
+  <div class="video-container reveal">
+    <div class="video-wrapper" id="videoWrapper">
+      <!--
+        Replace the src below with your actual video file or YouTube embed.
+        Example: <video id="actorVideo" src="your-video.mp4" poster="poster.jpg"></video>
+        Or use an <iframe> for YouTube:
+        <iframe src="https://www.youtube.com/embed/YOUR_VIDEO_ID" ...></iframe>
+      -->
+      <video id="actorVideo" preload="metadata">
+        <source src="Vedio.MP4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+
+      <div class="video-placeholder" id="videoPlaceholder">
+        <div class="play-btn" id="playBtnMain" onclick="toggleVideo()">
+          <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </div>
+        <div class="video-label">Play Showreel</div>
+        <p style="font-size:0.75rem;color:#555;margin-top:8px;letter-spacing:1px;">Click to play showreel</p>
+      </div>
+
+      <div class="video-corner vc-tl"></div>
+      <div class="video-corner vc-tr"></div>
+      <div class="video-corner vc-bl"></div>
+      <div class="video-corner vc-br"></div>
+    </div>
+
+    <!-- Custom Controls -->
+    <div class="custom-controls">
+      <button class="ctrl-btn" id="playPauseBtn" onclick="toggleVideo()" title="Play/Pause">▶</button>
+      <div class="progress-bar" id="progressBar" onclick="seekVideo(event)">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <span class="time-label" id="timeLabel">0:00 / 0:00</span>
+      <div class="vol-wrap">
+        <button class="ctrl-btn" onclick="toggleMute()">🔊</button>
+        <input class="vol-slider" type="range" min="0" max="1" step="0.05" value="1" oninput="setVolume(this.value)"/>
+      </div>
+      <button class="ctrl-btn" onclick="toggleFullscreen()">⛶</button>
+    </div>
+  </div>
+</section>
+
+<!-- ─── GALLERY ─── -->
+<section id="gallery">
+  <div class="gallery-header">
+    <div>
+      <div class="section-label">Portfolio</div>
+      <h2 class="section-title">Costume <em>Gallery</em></h2>
+    </div>
+    <div class="gallery-filter" id="filterBtns">
+      <button class="filter-btn active" onclick="filterGallery('all')">All</button>
+      <button class="filter-btn" onclick="filterGallery('action')">Action</button>
+      <button class="filter-btn" onclick="filterGallery('period')">Period</button>
+      <button class="filter-btn" onclick="filterGallery('drama')">Drama</button>
+      <button class="filter-btn" onclick="filterGallery('thriller')">Thriller</button>
+      <button class="filter-btn" onclick="filterGallery('comedy')">Comedy</button>
+    </div>
+  </div>
+
+  <div class="gallery-grid" id="galleryGrid">
+    <!-- Gallery items — replace placeholder divs with <img> tags -->
+    <!-- data-type: action | period | drama | thriller | comedy -->
+    <!-- data-title: Character/Movie name -->
+
+    <div class="gallery-item" data-type="action" data-title="Iron Marshal" data-index="0">
+      <div class="gallery-placeholder">
+        <!-- <img src="images/action1.jpg" alt="Iron Marshal"> -->
+         <img src="looks.jpeg" alt="">
+        <svg width="40" height="40"></svg>
+      </div>
+      <div class="gallery-overlay">
+      </div>
+    </div>
+
+    <div class="gallery-item" data-type="period" data-title="The Last Monarch" data-index="1">
+      <div class="gallery-placeholder">
+        <img src="set.jpeg" alt="set">
+        <svg width="40" height="40"></svg>
+    </div>
+    </div>
+    <div class="gallery-item" data-type="drama" data-title="Broken Signal" data-index="2">
+      <div class="gallery-placeholder">
+        <img src="drama.jpeg" alt="drama">
+        <svg width="50" height="70"></svg>
+      </div>
+    </div>
+
+    <div class="gallery-item" data-type="thriller" data-title="Shadow Protocol" data-index="3">
+      <img src="thriller.jpeg" alt="Shadow Protocol">
+      <div class="gallery-overlay">
+      </div>
+    </div>
+
+    <div class="gallery-item" data-type="comedy" data-title="High Society" data-index="4">
+      <div class="gallery-placeholder">
+        <img src="checks.jpeg" alt="checks">
+        <svg width="40" height="40"></svg>
+      </div>
+      <div class="gallery-overlay">
+      </div>
+    </div>
+
+    <div class="gallery-item" data-type="action" data-title="Vanguard" data-index="5">
+      <img src="action.jpeg" alt="Vanguard - Action Combat Gear">
+      <div class="gallery-overlay">
+      </div>
+    </div>
+
+    <div class="gallery-item" data-type="period" data-title="Empire's Fall" data-index="6">
+     <img src="classic.jpeg" alt="Empire's Fall">
+      <div class="gallery-overlay">
+      </div>
+    </div>
+
+    <div class="gallery-item" data-type="drama" data-title="After the Rain" data-index="7">
+      <div class="gallery-placeholder">
+        <img src="draama.jpeg" alt="drama">
+        <svg width="40" height="40"></svg>
+      </div>
+      <div class="gallery-overlay">
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ─── LIGHTBOX ─── -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+  <button class="lightbox-nav lightbox-prev" onclick="lightboxNav(-1)">‹</button>
+  <img class="lightbox-img" id="lightboxImg" src="" alt=""/>
+  <button class="lightbox-nav lightbox-next" onclick="lightboxNav(1)">›</button>
+  <div class="lightbox-info">
+    <div class="lb-title" id="lbTitle"></div>
+    <div class="lb-type" id="lbType"></div>
+  </div>
+</div>
+
+<!-- ─── FILMOGRAPHY ─── -->
+<section id="filmography">
+  <div class="reveal">
+    <div class="section-label">Credits</div>
+    <h2 class="section-title">Film<em>ography</em></h2>
+    <div class="divider"></div>
+  </div>
+  <div class="films-list reveal">
+    <div class="film-row">
+      <div class="film-year">2026</div>
+      <div><div class="film-title">Audition Review</div><div class="film-role">
+      </div>
+    </div>
+      <div class="film-genre">Thriller</div>
+      <div class="film-award"><span class="award-star">★</span> BAFTA Nominated</div>
+      <div class="film-rating">8.4<span>/10</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CONTACT ─── -->
+<section id="contact">
+  <div class="contact-info reveal-left">
+    <div class="section-label">Enquiries</div>
+    <h2 class="section-title">Get in <em>Touch</em></h2>
+    <div class="divider"></div>
+    <p>For casting enquiries, press requests, or collaboration opportunities, please reach out through the form or contact the agency directly.</p>
+    <div class="contact-details">
+      <div class="contact-item">
+        <div class="contact-icon">✉</div>
+        <div class="contact-item-text">
+          <div class="ci-label">Email</div>
+          <div class="ci-value">pakanatishiva67@gmail.com</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">☎</div>
+        <div class="contact-item-text">
+          <div class="ci-label">Contact</div>
+          <div class="ci-value">9014272785</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">◎</div>
+        <div class="contact-item-text">
+          <div class="ci-label">Location</div>
+          <div class="ci-value">Hyderabad, telangana, India</div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-social">
+      <a href="https://www.instagram.com/___play___smart____?igsh=NnowdGFsanRnaXYw" class="social-link" title="Instagram">IG</a>
+      <a href="#" class="social-link" title="Twitter">TW</a>
+      <a href="#" class="social-link" title="IMDb">IM</a>
+      <a href="#" class="social-link" title="YouTube">YT</a>
+    </div>
+  </div>
+
+  <div class="reveal">
+    <form class="contact-form" onsubmit="sendEmail(event)">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="fname">First Name</label>
+          <input type="text" id="fname" placeholder="John" required/>
+        </div>
+        <div class="form-group">
+          <label for="lname">Last Name</label>
+          <input type="text" id="lname" placeholder="Doe" required/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" placeholder="text@gmail.com" required/>
+      </div>
+      <div class="form-group">
+        <label for="subject">Subject</label>
+        <input type="text" id="subject" placeholder="Casting Enquiry" required/>
+      </div>
+      <div class="form-group">
+        <label for="message">Message</label>
+        <textarea id="message" rows="5" placeholder="Tell us about your project..." required></textarea>
+      </div>
+      <button type="submit" class="form-submit">Send Message →</button>
+    </form>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <p> 2026 Pakanati shiva. All rights reserved.</p>
+  <div class="footer-logo">P. Shiva</div>
+  <p>Designed with passion for the craft.</p>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
